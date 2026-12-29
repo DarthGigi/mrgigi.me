@@ -1,7 +1,7 @@
 <script lang="ts">
   import { T, useTask, useThrelte } from "@threlte/core";
   import { useTexture } from "@threlte/extras";
-  import { LinearFilter, NearestFilter, ShaderMaterial, Vector2 } from "three";
+  import { LinearFilter, NearestFilter, Vector2 } from "three";
 
   interface Props {
     /**
@@ -26,7 +26,6 @@
   let time = 0;
   let currentGridSize = $state(6.0);
   let isDone = $state(false);
-  let material = $state<ShaderMaterial>();
 
   const resolutionUniform = new Vector2(1, 1);
   const textureSizeUniform = new Vector2(1, 1);
@@ -61,8 +60,8 @@
     }
   });
 
-  useTask((delta) => {
-    if (!isDone) {
+  useTask(
+    (delta) => {
       time += delta;
 
       const step = Math.floor(time / stepDuration);
@@ -78,12 +77,18 @@
           $texture.needsUpdate = true;
         }
       }
-    }
-    if (material) {
-      material.uniforms.uGridSize.value = currentGridSize;
-      material.uniforms.uIsDone.value = isDone;
-    }
-  });
+    },
+    { running: () => !isDone }
+  );
+
+  // Never replaced, so the values set through `uniforms.*.value` below stay in place.
+  const uniforms = {
+    uTexture: { value: null },
+    uResolution: { value: resolutionUniform },
+    uTextureSize: { value: textureSizeUniform },
+    uGridSize: { value: 0 },
+    uIsDone: { value: false }
+  };
 
   const vertexShader = `
     varying vec2 vUv;
@@ -131,15 +136,11 @@
   <T.Mesh>
     <T.PlaneGeometry args={[2, 2]} />
     <T.ShaderMaterial
-      bind:ref={material}
       {vertexShader}
       {fragmentShader}
-      uniforms={{
-        uTexture: { value: $texture },
-        uResolution: { value: resolutionUniform },
-        uTextureSize: { value: textureSizeUniform },
-        uGridSize: { value: initialGridSize },
-        uIsDone: { value: false }
-      }} />
+      {uniforms}
+      uniforms.uTexture.value={$texture}
+      uniforms.uGridSize.value={currentGridSize}
+      uniforms.uIsDone.value={isDone} />
   </T.Mesh>
 {/if}
