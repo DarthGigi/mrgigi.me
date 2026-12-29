@@ -1,8 +1,8 @@
 <script lang="ts">
-  import * as Sheet from "$ui/sheet/index.js";
-  import { cn, type WithElementRef } from "#lib/utils.js";
-  import { SIDEBAR_WIDTH_MOBILE } from "./constants.js";
-  import { useSidebar } from "./context.svelte.js";
+  import * as Sheet from "$ui/sheet";
+  import { cn, type WithElementRef } from "#lib/utils";
+  import { SIDEBAR_WIDTH_MOBILE } from "./constants";
+  import { useSidebar } from "./context.svelte";
   import type { HTMLAttributes } from "svelte/elements";
 
   let {

@@ -27,9 +27,9 @@
 
 <script lang="ts">
   import { mergeProps } from "bits-ui";
-  import * as Tooltip from "$ui/tooltip/index.js";
-  import { cn, type WithElementRef, type WithoutChildrenOrChild } from "#lib/utils.js";
-  import { useSidebar } from "./context.svelte.js";
+  import * as Tooltip from "$ui/tooltip";
+  import { cn, type WithElementRef, type WithoutChildrenOrChild } from "#lib/utils";
+  import { useSidebar } from "./context.svelte";
   import type { ComponentProps, Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
 
