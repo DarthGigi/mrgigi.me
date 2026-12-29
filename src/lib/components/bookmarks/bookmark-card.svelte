@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { TWEETS_COLLECTION_ID } from "$lib/constants";
-  import { getTweetDataContext } from "$lib/context/tweet.svelte";
-  import "$lib/css/twitter-theme.css";
-  import { formatDate } from "$lib/shared/date";
-  import { getTweetBatchData } from "$lib/shared/remote-functions/tweet.remote";
-  import type { RaindropBookmarkItem } from "$lib/types/raindrop";
+  import { TWEETS_COLLECTION_ID } from "#lib/constants";
+  import { getTweetDataContext } from "#lib/context/tweet.svelte";
+  import "#lib/css/twitter-theme.css";
+  import { formatDate } from "#lib/shared/date";
+  import { getTweetBatchData } from "#lib/shared/remote-functions/tweet.remote";
+  import type { RaindropBookmarkItem } from "#lib/types/raindrop";
   import * as Avatar from "$ui/avatar";
   import * as Card from "$ui/card";
   import { Spinner } from "$ui/spinner";

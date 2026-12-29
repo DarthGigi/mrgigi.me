@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DATA } from "$lib/data/resume";
+  import { DATA } from "#lib/data/resume";
 </script>
 
 <div class="dark relative flex size-full flex-col bg-background">
@@ -8,7 +8,7 @@
       class="relative flex size-full flex-col rounded-3xl border border-solid border-border bg-card p-10">
       <div class="absolute top-10 left-10 z-2 flex items-center">
         <img
-          src="avatar"
+          src={DATA.avatarUrl}
           alt={DATA.name}
           class="size-[8.75rem] rounded-3xl border border-solid border-border object-cover" />
       </div>
@@ -21,7 +21,7 @@
         {#if DATA.description}
           <div
             class="mb-8 max-w-[50rem] text-left text-xl leading-[1.5] font-normal text-balance text-muted-foreground">
-            {DATA.description.replaceAll("&", "and")}
+            {DATA.description}
           </div>
         {/if}
       </div>

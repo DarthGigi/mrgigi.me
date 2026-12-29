@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { PixelatedImage } from "$lib/components/motion-core";
-  import { DATA } from "$lib/data/resume";
-  import ContactSection from "$lib/sections/contact-section.svelte";
-  import ProjectsSection from "$lib/sections/projects-section.svelte";
+  import { PixelatedImage } from "#lib/components/motion-core";
+  import { DATA } from "#lib/data/resume";
+  import ContactSection from "#lib/sections/contact-section.svelte";
+  import ProjectsSection from "#lib/sections/projects-section.svelte";
   import rehypeExternalLinks from "rehype-external-links";
   import Markdown, { type Plugin } from "svelte-exmarkdown";
 

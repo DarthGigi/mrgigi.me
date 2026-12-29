@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DATA } from "$lib/data/resume";
+  import { DATA } from "#lib/data/resume";
   import { Button } from "bits-ui";
 </script>
 

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
-  import { initRaindropBookmarks, initRaindropCollections } from "$lib/context/raindrop.svelte";
-  import { initTweetData } from "$lib/context/tweet.svelte";
+  import { initRaindropBookmarks, initRaindropCollections } from "#lib/context/raindrop.svelte";
+  import { initTweetData } from "#lib/context/tweet.svelte";
   import { useSidebar } from "$ui/sidebar";
   import { getCollections } from "./raindrop.remote";
 

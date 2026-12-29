@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ResumeType } from "$lib/data/resume";
+  import type { ResumeType } from "#lib/data/resume";
   import { Badge } from "$ui/badge";
   import { cn } from "$utils";
   import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";

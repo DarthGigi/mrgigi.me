@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { RaindropCollectionWithSlug } from "$lib/types/raindrop";
+  import type { RaindropCollectionWithSlug } from "#lib/types/raindrop";
   import { Button } from "$ui/button";
   import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 

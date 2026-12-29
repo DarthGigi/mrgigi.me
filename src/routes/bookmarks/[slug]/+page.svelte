@@ -1,12 +1,12 @@
 <script lang="ts">
   import { page } from "$app/state";
   import BookmarkCard from "$components/bookmarks/bookmark-card.svelte";
-  import { TWEETS_COLLECTION_ID } from "$lib/constants";
+  import { TWEETS_COLLECTION_ID } from "#lib/constants";
   import {
     getRaindropBookmarksContext,
     getRaindropCollectionsContext
-  } from "$lib/context/raindrop.svelte";
-  import type { RaindropBookmarkItem } from "$lib/types/raindrop";
+  } from "#lib/context/raindrop.svelte";
+  import type { RaindropBookmarkItem } from "#lib/types/raindrop";
   import { Button } from "$ui/button";
   import * as Card from "$ui/card";
   import * as Empty from "$ui/empty";

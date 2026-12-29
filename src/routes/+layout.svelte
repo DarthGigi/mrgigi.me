@@ -1,8 +1,8 @@
 <script lang="ts">
-  import AppSidebar from "$lib/components/app-sidebar.svelte";
-  import { GlitterCloth } from "$lib/components/motion-core";
-  import { DATA } from "$lib/data/resume";
-  import { IsMobile } from "$lib/hooks/is-mobile.svelte";
+  import AppSidebar from "#lib/components/app-sidebar.svelte";
+  import { GlitterCloth } from "#lib/components/motion-core";
+  import { DATA } from "#lib/data/resume";
+  import { IsMobile } from "#lib/hooks/is-mobile.svelte";
   import * as Sidebar from "$ui/sidebar";
   import SvelteSeo from "svelte-seo";
   import "./layout.css";

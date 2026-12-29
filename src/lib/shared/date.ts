@@ -1,6 +1,6 @@
 import { tz } from "@date-fns/tz";
 import { format, isValid, parseISO } from "date-fns";
-import { DISPLAY_TIME_ZONE } from "$lib/constants";
+import { DISPLAY_TIME_ZONE } from "#lib/constants";
 
 const SHORT_DATE_FORMAT = "MMM d, yyyy";
 const DISPLAY_TZ = tz(DISPLAY_TIME_ZONE);

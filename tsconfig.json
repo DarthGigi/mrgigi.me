@@ -1,16 +1,16 @@
 {
-  "extends": "./.svelte-kit/tsconfig.json",
+  "extends": "$app/tsconfig",
   "compilerOptions": {
-    "rewriteRelativeImportExtensions": true,
-    "allowJs": true,
-    "checkJs": true,
-    "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true,
-    "skipLibCheck": true,
-    "sourceMap": true,
     "strict": true,
-    "moduleResolution": "bundler",
-    "types": ["./worker-configuration.d.ts"]
-  }
+    "types": ["$app/types", "node"],
+    "paths": {
+      "#lib/*": ["./src/lib/*"],
+      "$components/*": ["./src/lib/components/*"],
+      "$ui/*": ["./src/lib/components/ui/*"],
+      "$utils": ["./src/lib/utils"],
+      "$hooks/*": ["./src/lib/hooks/*"],
+      "$src/*": ["./src/*"]
+    }
+  },
+  "include": ["src", "vite.config.ts", "cloudflare.config.ts", "eslint.config.js"]
 }

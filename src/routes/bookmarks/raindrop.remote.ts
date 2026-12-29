@@ -1,15 +1,14 @@
 import { query } from "$app/server";
-import { env as envPrivate } from "$env/dynamic/private";
+import { RAINDROP_ACCESS_TOKEN } from "$app/env/private";
 import type {
   RaindropBookmarkItem,
   RaindropCollection,
   RaindropCollectionWithSlug
-} from "$lib/types/raindrop";
+} from "#lib/types/raindrop";
 import { error } from "@sveltejs/kit";
 import { z } from "zod";
 
 const RAINDROP_API_URL = "https://api.raindrop.io/rest/v1";
-const { RAINDROP_ACCESS_TOKEN } = envPrivate;
 
 const getErrorMessage = (error: unknown) =>
   error instanceof Error ? error.message : String(error);

@@ -210,6 +210,7 @@ package
 # Output
 .output
 .wrangler
+.cloudflare
 /build
 
 # OS

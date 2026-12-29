@@ -1,6 +1,6 @@
 <script lang="ts">
-  import ProjectCard from "$lib/components/project-card.svelte";
-  import { DATA } from "$lib/data/resume";
+  import ProjectCard from "#lib/components/project-card.svelte";
+  import { DATA } from "#lib/data/resume";
 </script>
 
 <section id="projects">

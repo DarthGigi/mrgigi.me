@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import { DATA } from "$lib/data/resume";
+  import { DATA } from "#lib/data/resume";
   import * as Sidebar from "$ui/sidebar";
   import ArrowUpRightIcon from "@lucide/svelte/icons/arrow-up-right";
   import BookmarkIcon from "@lucide/svelte/icons/bookmark";

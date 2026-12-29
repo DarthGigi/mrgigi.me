@@ -1,4 +1,4 @@
-import type { RaindropBookmarkItem, RaindropCollectionWithSlug } from "$lib/types/raindrop";
+import type { RaindropBookmarkItem, RaindropCollectionWithSlug } from "#lib/types/raindrop";
 import { PersistedState } from "runed";
 import { createContext } from "svelte";
 

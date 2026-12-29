@@ -2,15 +2,15 @@ import AstroLogo from "$components/svg/astro.svelte";
 import DrizzleORMLogo from "$components/svg/drizzle.svelte";
 import GitHubLogo from "$components/svg/github.svelte";
 import XformerlyTwitterLogo from "$components/svg/twitter.svelte";
-import type { IconType } from "$lib/types/icon";
+import type { IconType } from "#lib/types/icon";
 import GlobeIcon from "@lucide/svelte/icons/globe";
 import {
-  NuxtLogo,
-  PostgreSQLLogo,
-  ShadcnuiLogo,
-  SvelteLogo,
-  TailwindCSSLogo,
-  VueLogo
+  SvglNuxtLogo,
+  SvglPostgreSQLLogo,
+  SvglShadcnuiLogo,
+  SvglSvelteLogo,
+  SvglTailwindCSSLogo,
+  SvglVueLogo
 } from "@selemondev/svgl-svelte";
 
 export const DATA = {
@@ -30,14 +30,14 @@ export const DATA = {
 
   avatarUrl: "https://avatars.githubusercontent.com/u/47110839",
   skills: [
-    { name: "SvelteKit", icon: SvelteLogo },
-    { name: "TailwindCSS", icon: TailwindCSSLogo },
+    { name: "SvelteKit", icon: SvglSvelteLogo },
+    { name: "TailwindCSS", icon: SvglTailwindCSSLogo },
     { name: "Drizzle ORM", icon: DrizzleORMLogo },
-    { name: "Shadcn UI", icon: ShadcnuiLogo },
-    { name: "PostgreSQL", icon: PostgreSQLLogo },
+    { name: "Shadcn UI", icon: SvglShadcnuiLogo },
+    { name: "PostgreSQL", icon: SvglPostgreSQLLogo },
     { name: "Astro", icon: AstroLogo },
-    { name: "Vue", icon: VueLogo },
-    { name: "Nuxt", icon: NuxtLogo }
+    { name: "Vue", icon: SvglVueLogo },
+    { name: "Nuxt", icon: SvglNuxtLogo }
   ],
   contact: {
     social: {
