@@ -73,22 +73,18 @@
   data-tweet={tweetId ? true : false}>
   {#if tweetId}
     <svelte:boundary>
+      {const { Tweet, TweetNotFound, TweetSkeleton } = await import("sveltweet")}
       {#if isLoadingTweet}
-        {@render tweetSkeleton()}
+        <TweetSkeleton />
       {:else if tweetData}
-        {#await import("sveltweet").then((mod) => mod.Tweet) then Tweet}
-          <Tweet tweet={tweetData} />
-        {/await}
+        <Tweet tweet={tweetData} />
       {:else}
-        {#await import("sveltweet").then((mod) => mod.TweetNotFound) then TweetNotFound}
-          <TweetNotFound />
-        {/await}
+        <TweetNotFound />
       {/if}
 
       {#snippet failed()}
-        {#await import("sveltweet").then((mod) => mod.TweetNotFound) then TweetNotFound}
-          <TweetNotFound />
-        {/await}
+        {const { TweetNotFound } = await import("sveltweet")}
+        <TweetNotFound />
       {/snippet}
     </svelte:boundary>
   {:else}
@@ -135,9 +131,3 @@
     </Card.Footer>
   {/if}
 </Card.Root>
-
-{#snippet tweetSkeleton()}
-  {#await import("sveltweet").then((mod) => mod.TweetSkeleton) then TweetSkeleton}
-    <TweetSkeleton />
-  {/await}
-{/snippet}
