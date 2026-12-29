@@ -2,7 +2,6 @@
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
   import { initRaindropBookmarks, initRaindropCollections } from "#lib/context/raindrop.svelte";
-  import { initTweetData } from "#lib/context/tweet.svelte";
   import { useSidebar } from "$ui/sidebar";
   import { getCollections } from "./raindrop.remote";
 
@@ -10,7 +9,6 @@
 
   const raindropCollections = initRaindropCollections();
   initRaindropBookmarks();
-  initTweetData();
   const collections = $derived(raindropCollections.current ?? []);
 
   const initialCollections = !raindropCollections.hasCurrent ? await getCollections() : null;

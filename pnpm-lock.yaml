@@ -102,9 +102,6 @@ importers:
       svelte-seo:
         specifier: ^2.0.0
         version: 2.0.0(svelte@5.63.0(@typescript-eslint/types@8.79.0))
-      sveltweet:
-        specifier: ^0.5.1
-        version: 0.5.1(@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0(@typescript-eslint/types@8.79.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.63.0(@typescript-eslint/types@8.79.0))
       tailwind-variants:
         specifier: ^4.2.2
         version: 4.2.2
@@ -2088,12 +2085,6 @@ packages:
   svelte@5.63.0:
     resolution: {integrity: sha512-tCXMsu5zRW6DY8VEoHUhC+FQrrq9zNWW0/TijEaP4RJVYildSl2M5MwWtYyE+NPBS45/sI571jeT6OGDH5Ts5Q==}
     engines: {node: '>=18'}
-
-  sveltweet@0.5.1:
-    resolution: {integrity: sha512-AjFJEaS62Xt5XsQD0B9nsPByUicQiIo7nR+uhKqR2/6EF+mYkLP/urtUsxXsxRi+QeEZNSZfdTeGlqFVN1ZOxw==}
-    peerDependencies:
-      '@sveltejs/kit': ^2.31.1
-      svelte: ^5.38.1
 
   tabbable@6.5.3:
     resolution: {integrity: sha512-j4SIctxVKG30ZFqT+NETm1f6NS5fiE6WGCXvwvwnUTKB1GptoRzY1oHbBroG2B7aAalbCOVwXZouUXqgbwnEAQ==}
@@ -4285,11 +4276,6 @@ snapshots:
       zimmerframe: 1.1.5
     transitivePeerDependencies:
       - '@typescript-eslint/types'
-
-  sveltweet@0.5.1(@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0(@typescript-eslint/types@8.79.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.63.0(@typescript-eslint/types@8.79.0)):
-    dependencies:
-      '@sveltejs/kit': 3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.63.0(@typescript-eslint/types@8.79.0))(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.63.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))
-      svelte: 5.63.0(@typescript-eslint/types@8.79.0)
 
   tabbable@6.5.3: {}
 

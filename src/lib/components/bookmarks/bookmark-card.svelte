@@ -1,9 +1,6 @@
 <script lang="ts">
   import { TWEETS_COLLECTION_ID } from "#lib/constants";
-  import { getTweetDataContext } from "#lib/context/tweet.svelte";
-  import "#lib/css/twitter-theme.css";
   import { formatDate } from "#lib/shared/date";
-  import { getTweetBatchData } from "#lib/shared/remote-functions/tweet.remote";
   import type { RaindropBookmarkItem } from "#lib/types/raindrop";
   import * as Avatar from "$ui/avatar";
   import * as Card from "$ui/card";
@@ -12,6 +9,7 @@
   import ImageOffIcon from "@lucide/svelte/icons/image-off";
   import Link2Icon from "@lucide/svelte/icons/link-2";
   import type { AvatarImageLoadingStatus } from "bits-ui";
+  import TweetEmbed from "./tweet-embed.svelte";
 
   type Props = {
     bookmark: RaindropBookmarkItem;
@@ -19,7 +17,6 @@
 
   let { bookmark }: Props = $props();
   let loadingStatus = $derived<AvatarImageLoadingStatus>(bookmark.cover ? "loading" : "loaded");
-  const tweetDataCache = getTweetDataContext();
 
   const createdAt = $derived(formatDate(bookmark.created));
   const tweetId = $derived.by(() => {
@@ -31,63 +28,18 @@
       return null;
     }
   });
-  const hasCachedTweetData = $derived.by(() =>
-    Boolean(tweetId && tweetDataCache.hasTweet(tweetId))
-  );
-  const tweetDataQuery = $derived.by(() => {
-    if (!tweetId || hasCachedTweetData) {
-      return null;
-    }
-
-    return getTweetBatchData(tweetId);
-  });
-  const tweetData = $derived.by(() => {
-    if (!tweetId) {
-      return null;
-    }
-
-    if (hasCachedTweetData) {
-      return tweetDataCache.getTweet(tweetId);
-    }
-
-    return tweetDataQuery?.current ?? null;
-  });
-  const isLoadingTweet = $derived(
-    Boolean(tweetId && !hasCachedTweetData && tweetDataQuery?.loading)
-  );
-
-  $effect(() => {
-    const id = tweetId;
-    const query = tweetDataQuery;
-
-    if (!id || !query?.ready || query.error) {
-      return;
-    }
-
-    tweetDataCache.setTweet(id, query.current ?? null);
-  });
+  let tweetFailed = $state(false);
+  const embedId = $derived(tweetFailed ? null : tweetId);
   const titleId = $props.id();
 </script>
 
 <Card.Root
-  class="tweetCard group/bookmark relative w-full min-w-0 shrink-0 grow pt-0 data-[tweet=true]:gap-0"
-  data-tweet={tweetId ? true : false}>
-  {#if tweetId}
-    <svelte:boundary>
-      {const { Tweet, TweetNotFound, TweetSkeleton } = await import("sveltweet")}
-      {#if isLoadingTweet}
-        <TweetSkeleton />
-      {:else if tweetData}
-        <Tweet tweet={tweetData} />
-      {:else}
-        <TweetNotFound />
-      {/if}
-
-      {#snippet failed()}
-        {const { TweetNotFound } = await import("sveltweet")}
-        <TweetNotFound />
-      {/snippet}
-    </svelte:boundary>
+  class={[
+    "group/bookmark relative w-full min-w-0 shrink-0 grow pt-0",
+    embedId && "gap-3 rounded-none bg-transparent pb-0 shadow-none ring-0"
+  ]}>
+  {#if embedId}
+    <TweetEmbed id={embedId} onfail={() => (tweetFailed = true)} />
   {:else}
     <a
       href={bookmark.link}

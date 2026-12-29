@@ -25,9 +25,6 @@ export default defineConfig({
     }),
     devtoolsJson()
   ],
-  // Only imported lazily, so Vite would find it mid-request, reload, and answer the first bookmarks page with a 500.
-  optimizeDeps: { include: ["sveltweet"] },
-  ssr: { optimizeDeps: { include: ["sveltweet"] } },
   resolve: {
     alias: {
       // Mirrors `imports` in package.json, but lets Vite resolve imports without file extensions.
