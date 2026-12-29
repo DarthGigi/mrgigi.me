@@ -10,6 +10,7 @@
   let { children } = $props();
 
   const isMobile = new IsMobile();
+  const ogImage = `${DATA.url}/og-image`;
 </script>
 
 <SvelteSeo
@@ -22,14 +23,14 @@
     type: "website",
     url: DATA.url,
     // @ts-expect-error It accepts any property
-    image: "/og-image",
+    image: ogImage,
     images: [
       {
-        url: "/og-image",
+        url: ogImage,
         alt: "Open Graph Image",
         width: 1200,
         height: 630,
-        secure_url: `${DATA.url}/og-image`,
+        secure_url: ogImage,
         type: "image/png"
       }
     ]
@@ -38,7 +39,7 @@
   twitter={{
     title: DATA.name,
     description: DATA.description,
-    image: "/og-image",
+    image: ogImage,
     imageAlt: `${DATA.name} Logo`,
     card: "summary_large_image",
     creator: "@DarthGigi"
