@@ -21,17 +21,15 @@ const options = {
   }
 } satisfies RequestInit;
 
+// Goes into the API path, so anything but a number could reach other Raindrop endpoints with our token.
+const collectionId = z.int().positive();
+
 export const getBookmarkItems = query(
   z.object({
-    id: z.unknown(),
-    pageIndex: z.number().optional()
+    id: collectionId,
+    pageIndex: z.int().nonnegative().default(0)
   }),
-  async ({ id, pageIndex = 0 }) => {
-    if (!id) error(400, "Missing bookmark ID.");
-    if (typeof pageIndex !== "number" || pageIndex < 0) {
-      error(400, "Invalid page index");
-    }
-
+  async ({ id, pageIndex }) => {
     try {
       const response = await fetch(
         `${RAINDROP_API_URL}/raindrops/${id}?` +
@@ -78,7 +76,7 @@ export const getCollections = query(async () => {
 
 export const getCollection = query(
   z.object({
-    id: z.unknown()
+    id: collectionId
   }),
   async ({ id }) => {
     try {
