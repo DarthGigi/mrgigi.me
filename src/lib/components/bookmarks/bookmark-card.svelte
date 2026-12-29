@@ -66,10 +66,11 @@
 
     tweetDataCache.setTweet(id, query.current ?? null);
   });
+  const titleId = $props.id();
 </script>
 
 <Card.Root
-  class="tweetCard group/bookmark w-full min-w-0 shrink-0 grow pt-0 data-[tweet=true]:gap-0"
+  class="tweetCard group/bookmark relative w-full min-w-0 shrink-0 grow pt-0 data-[tweet=true]:gap-0"
   data-tweet={tweetId ? true : false}>
   {#if tweetId}
     <svelte:boundary>
@@ -88,6 +89,13 @@
       {/snippet}
     </svelte:boundary>
   {:else}
+    <a
+      href={bookmark.link}
+      target="_blank"
+      rel="external noopener noreferrer"
+      aria-labelledby={titleId}
+      class="absolute inset-0 z-10 rounded-4xl outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset">
+    </a>
     <Avatar.Root
       class="size-full h-44 *:rounded-none after:rounded-none after:border-none"
       bind:loadingStatus>
@@ -109,7 +117,11 @@
       </Avatar.Fallback>
     </Avatar.Root>
     <Card.Header>
-      <Card.Title class="line-clamp-4 text-lg leading-snug">{bookmark.title}</Card.Title>
+      <Card.Title
+        id={titleId}
+        class="line-clamp-4 text-lg leading-snug group-hover/bookmark:underline">
+        {bookmark.title}
+      </Card.Title>
       <Card.Description
         class="line-clamp-4 inline-flex items-center gap-1 text-sm text-muted-foreground">
         <Link2Icon class="size-4" />
