@@ -1,7 +1,9 @@
 allowBuilds:
   esbuild: true
-  sharp: true
   workerd: true
+
+minimumReleaseAgeExclude:
+  - svelte@5.64.0
 
 update:
   ignoreDeps:

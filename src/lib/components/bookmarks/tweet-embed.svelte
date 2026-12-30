@@ -17,7 +17,7 @@
     script ??= new Promise<Twttr>((resolve, reject) => {
       const element = document.createElement("script");
       element.src = "https://platform.x.com/widgets.js";
-      element.onload = () => (window as unknown as { twttr: Twttr }).twttr.ready(resolve);
+      element.onload = () => (window as typeof window & { twttr: Twttr }).twttr.ready(resolve);
       element.onerror = () => {
         script = undefined;
         reject(new Error("X's embed script is blocked or unreachable"));
@@ -30,7 +30,6 @@
 </script>
 
 <script lang="ts">
-  import { Skeleton } from "$ui/skeleton";
   import { useIntersectionObserver } from "runed";
 
   type Props = {
@@ -56,7 +55,7 @@
     if (!loaded) onfail();
   }
 
-  // The page renders every card twice and hides one of them, and X cannot size a hidden tweet.
+  // X's embeds are heavy, so load each tweet only when it comes near the screen.
   useIntersectionObserver(
     () => container,
     ([entry]) => {
@@ -66,10 +65,10 @@
   );
 </script>
 
-<div bind:this={container} class="relative w-full" aria-busy={!loaded}>
+<div bind:this={container} class="relative w-full scheme-normal" aria-busy={!loaded}>
   {#if !loaded}
     <span class="sr-only">Loading tweet...</span>
-    <Skeleton class="h-80 w-full rounded-xl" />
+    <div class="h-80 animate-pulse rounded-xl bg-muted motion-reduce:animate-none"></div>
   {/if}
   <div
     bind:this={target}

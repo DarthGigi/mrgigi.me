@@ -8,19 +8,7 @@ export default defineConfig({
     domains: ["mrgigi.me"],
     workersDev: false,
     previewUrls: false,
-    observability: {
-      logs: {
-        enabled: true,
-        headSamplingRate: 1,
-        persist: true,
-        invocationLogs: true
-      },
-      traces: {
-        enabled: false,
-        persist: true,
-        headSamplingRate: 1
-      }
-    },
+    observability: { logs: { enabled: true } },
     env: {
       RAINDROP_ACCESS_TOKEN: bindings.secret()
     }

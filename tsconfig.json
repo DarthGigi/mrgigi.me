@@ -1,16 +1,8 @@
 {
   "extends": "$app/tsconfig",
   "compilerOptions": {
-    "strict": true,
     "types": ["$app/types", "node"],
-    "paths": {
-      "#lib/*": ["./src/lib/*"],
-      "$components/*": ["./src/lib/components/*"],
-      "$ui/*": ["./src/lib/components/ui/*"],
-      "$utils": ["./src/lib/utils"],
-      "$hooks/*": ["./src/lib/hooks/*"],
-      "$src/*": ["./src/*"]
-    }
+    "paths": { "#lib/*": ["./src/lib/*"] }
   },
   "include": ["src", "vite.config.ts", "cloudflare.config.ts", "eslint.config.js"]
 }

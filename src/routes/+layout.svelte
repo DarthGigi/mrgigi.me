@@ -1,65 +1,35 @@
 <script lang="ts">
-  import AppSidebar from "#lib/components/app-sidebar.svelte";
-  import { GlitterCloth } from "#lib/components/motion-core";
+  import { page } from "$app/state";
+  import Background from "#lib/components/background.svelte";
+  import Nav from "#lib/components/nav.svelte";
   import { DATA } from "#lib/data/resume";
-  import { IsMobile } from "#lib/hooks/is-mobile.svelte";
-  import * as Sidebar from "$ui/sidebar";
-  import SvelteSeo from "svelte-seo";
   import "./layout.css";
 
   let { children } = $props();
 
-  const isMobile = new IsMobile();
-  const ogImage = `${DATA.url}/og-image`;
+  const url = $derived(DATA.url + page.url.pathname);
 </script>
 
-<SvelteSeo
-  title={DATA.name}
-  description={DATA.description}
-  canonical={DATA.url}
-  openGraph={{
-    title: DATA.name,
-    description: DATA.description,
-    type: "website",
-    url: DATA.url,
-    // @ts-expect-error It accepts any property
-    image: ogImage,
-    images: [
-      {
-        url: ogImage,
-        alt: "Open Graph Image",
-        width: 1200,
-        height: 630,
-        secure_url: ogImage,
-        type: "image/png"
-      }
-    ]
-  }}
-  themeColor="#0a0a0a"
-  twitter={{
-    title: DATA.name,
-    description: DATA.description,
-    image: ogImage,
-    imageAlt: `${DATA.name} Logo`,
-    card: "summary_large_image",
-    creator: "@DarthGigi"
-  }} />
+<!-- Every page and error page sets its own title, because Svelte does not restore this one. -->
+<svelte:head>
+  <meta name="description" content={DATA.description} />
+  <link rel="canonical" href={url} />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={DATA.name} />
+  <meta property="og:description" content={DATA.description} />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content="{DATA.url}/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{DATA.name}. {DATA.description}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@iDarthGigi" />
+</svelte:head>
 
-<GlitterCloth
-  class="fixed top-0 left-0 -z-10 h-screen w-screen"
-  color="#171717"
-  blendStrength={0.02}
-  brightness={1}
-  vignettePower={0.5}
-  vignetteStrength={50} />
+<Background />
 
-<Sidebar.Provider>
-  <AppSidebar />
-  <div
-    class="fixed bottom-2 z-50 data-[mobile=false]:left-2 data-[mobile=true]:right-2"
-    data-mobile={isMobile.current}>
-    <Sidebar.Trigger class="size-8" />
-  </div>
-
-  {@render children?.()}
-</Sidebar.Provider>
+<div class="flex min-h-svh w-full">
+  <Nav />
+  {@render children()}
+</div>

@@ -1,94 +1,66 @@
 import { query } from "$app/server";
 import { RAINDROP_ACCESS_TOKEN } from "$app/env/private";
-import type {
-  RaindropBookmarkItem,
-  RaindropCollection,
-  RaindropCollectionWithSlug
-} from "#lib/types/raindrop";
+import type { RaindropBookmarkItem, RaindropCollection } from "#lib/types/raindrop";
 import { error } from "@sveltejs/kit";
-import { z } from "zod";
 
-const RAINDROP_API_URL = "https://api.raindrop.io/rest/v1";
+async function fetchItems<T>(path: string): Promise<T[]> {
+  const url = `https://api.raindrop.io/rest/v1/${path}`;
 
-const getErrorMessage = (error: unknown) =>
-  error instanceof Error ? error.message : String(error);
+  // All visitors share one limit of 120 Raindrop requests a minute.
+  const cache = await caches.open("raindrop");
+  const cached = await cache.match(url);
+  if (cached) return cached.json();
 
-const options = {
-  method: "GET",
-  headers: {
-    "Content-Type": "application/json",
-    Authorization: `Bearer ${RAINDROP_ACCESS_TOKEN}`
-  }
-} satisfies RequestInit;
+  if (!RAINDROP_ACCESS_TOKEN) throw new Error("RAINDROP_ACCESS_TOKEN is not set");
 
-// Goes into the API path, so anything but a number could reach other Raindrop endpoints with our token.
-const collectionId = z.int().positive();
+  const response = await fetch(url, {
+    headers: { Authorization: `Bearer ${RAINDROP_ACCESS_TOKEN}` },
+    signal: AbortSignal.timeout(10_000)
+  });
+  if (!response.ok) throw new Error(`Raindrop answered ${response.status} for ${path}`);
 
-export const getBookmarkItems = query(
-  z.object({
-    id: collectionId,
-    pageIndex: z.int().nonnegative().default(0)
-  }),
-  async ({ id, pageIndex }) => {
-    try {
-      const response = await fetch(
-        `${RAINDROP_API_URL}/raindrops/${id}?` +
-          new URLSearchParams({
-            page: pageIndex.toString(),
-            perpage: "50"
-          }),
-        { ...options, signal: AbortSignal.timeout(10000) }
-      );
+  const { items } = await response.json();
+  if (!Array.isArray(items)) throw new Error(`Raindrop sent no items for ${path}`);
 
-      if (!response.ok) {
-        error(500, `HTTP error! status: ${response.status}`);
-      }
+  await cache.put(url, Response.json(items, { headers: { "Cache-Control": "max-age=300" } }));
 
-      const data: { items: RaindropBookmarkItem[] } = await response.json();
-
-      return data;
-    } catch (error) {
-      console.error(`Failed to fetch bookmark items: ${getErrorMessage(error)}`);
-      return null;
-    }
-  }
-);
+  return items;
+}
 
 export const getCollections = query(async () => {
-  try {
-    const response = await fetch(`${RAINDROP_API_URL}/collections`, {
-      ...options,
-      signal: AbortSignal.timeout(10000)
-    });
+  const collections = await fetchItems<RaindropCollection>("collections");
 
-    if (!response.ok) {
-      error(500, `HTTP error! status: ${response.status}`);
-    }
-
-    const collections: { result: boolean; items: RaindropCollectionWithSlug[] } =
-      await response.json();
-    return collections.items;
-  } catch (error) {
-    console.error(`Failed to fetch collections: ${getErrorMessage(error)}`);
-    return null;
-  }
+  return collections.map(({ _id, count, slug, title }) => ({
+    _id,
+    count,
+    slug: slug || String(_id),
+    title
+  }));
 });
 
-export const getCollection = query(
-  z.object({
-    id: collectionId
-  }),
-  async ({ id }) => {
-    try {
-      const response = await fetch(`${RAINDROP_API_URL}/collection/${id}`, {
-        ...options,
-        signal: AbortSignal.timeout(10000)
-      });
-      const data: RaindropCollection = await response.json();
-      return data;
-    } catch (error) {
-      console.info(error);
-      return null;
-    }
-  }
-);
+// Unchecked, because an id that is not in the collection list never reaches Raindrop.
+export const getBookmarkItems = query("unchecked", async (id: number) => {
+  const collection =
+    (await getCollections()).find(({ _id }) => _id === id) ?? error(404, "Collection not found");
+
+  // Raindrop sends at most 50 bookmarks per page.
+  const pages = await Promise.all(
+    Array.from({ length: Math.ceil(collection.count / 50) }, (_, page) =>
+      fetchItems<RaindropBookmarkItem>(`raindrops/${id}?perpage=50&page=${page}`)
+    )
+  );
+
+  // Raw items also hold private notes, highlights and reminders.
+  return pages
+    .flat()
+    .map(({ _id, collection: { $id }, cover, created, domain, excerpt, link, title }) => ({
+      _id,
+      collection: { $id },
+      cover,
+      created,
+      domain,
+      excerpt,
+      link,
+      title
+    }));
+});

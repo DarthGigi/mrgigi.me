@@ -5,10 +5,10 @@
     "baseColor": "neutral"
   },
   "aliases": {
-    "components": "$components",
+    "components": "#lib/components",
     "utils": "#lib/utils",
-    "ui": "$ui",
-    "hooks": "$hooks",
+    "ui": "#lib/components/ui",
+    "hooks": "#lib/hooks",
     "lib": "#lib"
   },
   "typescript": true,

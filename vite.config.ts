@@ -1,11 +1,8 @@
-import { fileURLToPath } from "node:url";
 import adapter from "@sveltejs/adapter-cloudflare";
 import { sveltekit } from "@sveltejs/kit/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 import devtoolsJson from "vite-plugin-devtools-json";
-
-const src = fileURLToPath(new URL("./src", import.meta.url));
 
 export default defineConfig({
   plugins: [
@@ -24,16 +21,5 @@ export default defineConfig({
       adapter: adapter()
     }),
     devtoolsJson()
-  ],
-  resolve: {
-    alias: {
-      // Mirrors `imports` in package.json, but lets Vite resolve imports without file extensions.
-      "#lib": `${src}/lib`,
-      $components: `${src}/lib/components`,
-      $ui: `${src}/lib/components/ui`,
-      $utils: `${src}/lib/utils`,
-      $hooks: `${src}/lib/hooks`,
-      $src: src
-    }
-  }
+  ]
 });
